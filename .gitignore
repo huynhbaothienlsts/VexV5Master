@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.pnpm-store/
+_deploy/
+_deploy2/
+.env
+.env.*
+*.log
+*.xlsx
+*.webp
+.git.invalid-*/
+
