@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, BrainCircuit, ChevronRight, ClipboardCheck, Code2, Download, ExternalLink, FlaskConical, Gauge, Home, Lightbulb, Menu, Moon, Play, Presentation, RotateCcw, Save, Sun, Trophy, Upload, UserRound, Volume2, Wrench, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpen, BrainCircuit, ChevronRight, ClipboardCheck, Download, ExternalLink, FlaskConical, Gauge, Home, Lightbulb, Menu, Moon, Play, Presentation, RotateCcw, Save, Sun, Trophy, Upload, UserRound, Volume2, Wrench, X } from 'lucide-react';
 import { modules, officialSources } from './data/modules';
 import { lessonContent } from './data/lessonContent';
 import { defaultProgress, downloadJson, loadNotes, loadProgress, saveNotes, saveProgress } from './storage';
@@ -89,7 +89,7 @@ function ModulePage({ module, progress, award, complete, go }: Ctx & {
                         award(`m${module.id}-quiz`, 30);
                 }} key={o}>{o}</button>)}</div>{answer !== null && <p className="feedback">{answer === module.quiz[0].answer ? 'Chính xác. ' : 'Chưa đúng. '}{module.quiz[0].explain}</p>}</article></div>}{phase === 'after' && <div className="lesson-layout"><LessonResources moduleId={module.id}/><article className="lesson-card"><span className="step">06 · ENGINEERING NOTEBOOK</span><h2>Sản phẩm đầu ra</h2><p>{module.output}</p><button className="primary" onClick={() => go('notebook')}>Tạo Notebook Entry</button></article><article className="lesson-card"><span className="step">07 · EXIT TICKET</span><h2>Trước khi rời mission</h2><p>Điều gì bạn đã thay đổi trong cách nghĩ? Bằng chứng nào khiến bạn đổi quyết định? Bạn sẽ thử gì tiếp theo?</p><button disabled={done} className="primary" onClick={() => complete(module.id)}>{done ? 'Mission đã hoàn thành' : 'Hoàn thành mission · +100 XP'}</button></article></div>}</section>;
 }
-function Lab({ award }: Ctx) { const [tool, setTool] = useState<'gear' | 'matrix' | 'stability' | 'path' | 'edp'>('gear'); return <section className="section page-head"><span className="eyebrow">ENGINEERING LAB</span><h1>Thử nghiệm trước khi chế tạo</h1><p>Các mô hình dưới đây phục vụ học tập và so sánh. Chúng không thay thế phép đo trên robot thật.</p><div className="tool-tabs">{[['gear', 'Gear Ratio'], ['matrix', 'Decision Matrix'], ['stability', 'Stability'], ['path', 'Robot Path'], ['edp', 'EDP Explorer']].map(([k, l]) => <button className={tool === k ? 'active' : ''} onClick={() => setTool(k as typeof tool)} key={k}>{l}</button>)}</div>{tool === 'gear' && <Gear award={award}/>} {tool === 'matrix' && <Matrix award={award}/>} {tool === 'stability' && <Stability award={award}/>} {tool === 'path' && <PathLab award={award}/>} {tool === 'edp' && <Edp award={award}/>}</section>; }
+function Lab({ award }: Ctx) { const [tool, setTool] = useState<'gear' | 'matrix' | 'stability' | 'edp'>('gear'); return <section className="section page-head"><span className="eyebrow">ENGINEERING LAB</span><h1>Thử nghiệm trước khi chế tạo</h1><p>Các mô hình dưới đây phục vụ học tập và so sánh. Chúng không thay thế phép đo trên robot thật.</p><div className="tool-tabs">{[['gear', 'Gear Ratio'], ['matrix', 'Decision Matrix'], ['stability', 'Stability'], ['edp', 'EDP Explorer']].map(([k, l]) => <button className={tool === k ? 'active' : ''} onClick={() => setTool(k as typeof tool)} key={k}>{l}</button>)}</div>{tool === 'gear' && <Gear award={award}/>} {tool === 'matrix' && <Matrix award={award}/>} {tool === 'stability' && <Stability award={award}/>} {tool === 'edp' && <Edp award={award}/>}</section>; }
 function Gear({ award }: {
     award: Ctx['award'];
 }) { const [driver, setDriver] = useState(12), [driven, setDriven] = useState(36), [rpm, setRpm] = useState(200), [running, setRunning] = useState(false); const ratio = driven / driver; return <div className="lab-panel"><div className="sim-stage"><div className={'gear g1 ' + (running ? 'spin' : '')} style={{ width: 80 + driver * 2, height: 80 + driver * 2 }}><span>{driver}T</span></div><div className={'gear g2 ' + (running ? 'spin reverse' : '')} style={{ width: 80 + driven * 2, height: 80 + driven * 2, animationDuration: `${ratio}s` }}><span>{driven}T</span></div></div><div className="controls"><label>Driver teeth <input type="range" min="12" max="60" step="12" value={driver} onChange={e => setDriver(+e.target.value)}/><b>{driver}</b></label><label>Driven teeth <input type="range" min="12" max="60" step="12" value={driven} onChange={e => setDriven(+e.target.value)}/><b>{driven}</b></label><label>Input RPM <input type="range" min="50" max="600" step="10" value={rpm} onChange={e => setRpm(+e.target.value)}/><b>{rpm}</b></label><div className="readouts"><span><small>GEAR RATIO</small><b>{ratio.toFixed(2)} : 1</b></span><span><small>OUTPUT RPM</small><b>{(rpm / ratio).toFixed(0)}</b></span><span><small>IDEAL TORQUE</small><b>{ratio.toFixed(2)}×</b></span></div><button className="primary" onClick={() => { setRunning(!running); award('lab-gear', 35); }}>{running ? 'Tạm dừng' : 'Khởi động mô phỏng'}</button><p className="limit">Mô hình lý tưởng, chưa tính tải, ma sát và tổn hao truyền động.</p></div></div>; }
@@ -115,28 +115,6 @@ function Matrix({ award }: {
 function Stability({ award }: {
     award: Ctx['award'];
 }) { const [base, setBase] = useState(60), [height, setHeight] = useState(45), [load, setLoad] = useState(0); const risk = Math.min(100, Math.max(5, height * 1.25 - base * .55 + Math.abs(load) * .8)); return <div className="lab-panel stability"><div className="stability-stage"><div className="robot-shape" style={{ width: base + '%', height: height * 3, left: `${50 - base / 2 + load / 4}%` }}><span className="com" style={{ left: `${50 + load / 2}%` }}>●<small>CoM</small></span></div><div className="ground"/></div><div className="controls"><label>Chiều rộng khung<input type="range" min="30" max="90" value={base} onChange={e => setBase(+e.target.value)}/></label><label>Chiều cao trọng tâm<input type="range" min="20" max="80" value={height} onChange={e => setHeight(+e.target.value)}/></label><label>Vị trí tải<input type="range" min="-40" max="40" value={load} onChange={e => setLoad(+e.target.value)}/></label><div className="risk"><i style={{ width: risk + '%' }}/><b>Nguy cơ lật minh họa: {risk < 35 ? 'Thấp' : risk < 65 ? 'Trung bình' : 'Cao'}</b></div><button onClick={() => award('lab-stability', 35)}>Ghi nhận thử nghiệm</button><p className="limit">Chỉ là mô hình định tính; không phải mô phỏng vật lý chính xác.</p></div></div>; }
-function PathLab({ award }: {
-    award: Ctx['award'];
-}) {
-    const [cmds, setCmds] = useState<string[]>([]);
-    const [running, setRunning] = useState(false);
-    const pos = useMemo(() => {
-        let x = 1, y = 5, d = 0;
-        cmds.forEach(c => {
-            if (c === 'L')
-                d = (d + 3) % 4;
-            else if (c === 'R')
-                d = (d + 1) % 4;
-            else {
-                const v = [[1, 0], [0, 1], [-1, 0], [0, -1]][d];
-                x = Math.max(0, Math.min(7, x + v[0]));
-                y = Math.max(0, Math.min(5, y + v[1]));
-            }
-        });
-        return { x, y, d };
-    }, [cmds]);
-    return <div className="lab-panel path"><div className="field"><span className="target" style={{ gridColumn: 7, gridRow: 2 }}>★</span><span className={'bot ' + (running ? 'run' : '')} style={{ gridColumn: pos.x + 1, gridRow: pos.y + 1, transform: `rotate(${pos.d * 90}deg)` }}>▲</span></div><div className="controls"><h2>Algorithm Builder</h2><p>Điều khiển robot đến ngôi sao. Mỗi bước tiến di chuyển một ô.</p><div className="command-list">{cmds.map((c, i) => <button onClick={() => setCmds(cmds.filter((_, j) => j !== i))} key={i}>{c === 'F' ? 'Tiến' : c === 'L' ? 'Trái' : 'Phải'} ×</button>)}</div><div className="command-buttons"><button onClick={() => setCmds([...cmds, 'F'])}>+ Tiến</button><button onClick={() => setCmds([...cmds, 'L'])}>+ Quay trái</button><button onClick={() => setCmds([...cmds, 'R'])}>+ Quay phải</button></div><button className="primary" onClick={() => { setRunning(true); setTimeout(() => setRunning(false), 600); award('lab-path', 40); }}>Chạy thuật toán</button><button onClick={() => setCmds([])}>Xóa lệnh</button><p>{pos.x === 6 && pos.y === 1 ? 'Mục tiêu đạt được! Hãy thử dùng ít lệnh hơn.' : 'Vị trí hiện tại: ' + pos.x + ', ' + pos.y}</p></div></div>;
-}
 function Edp({ award }: {
     award: Ctx['award'];
 }) {
