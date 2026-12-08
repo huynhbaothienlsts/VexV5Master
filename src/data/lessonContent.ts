@@ -14,5 +14,13 @@ export const lessonContent: Record<number, ModuleLearning> = {
       { title: 'Nhiệm vụ 2: Thực hành lắp ráp robot', items: ['Hoàn thiện robot của đội hoặc lắp ráp Hero Bot theo tài liệu hướng dẫn của VEX.', 'Chụp ảnh quá trình lắp ráp và ghi chép vào Sổ tay Kỹ thuật.', 'Chuẩn bị robot hoàn chỉnh để tham gia Buổi 3 của khóa học.'] },
     ],
   },
-  2: empty(), 3: empty(), 4: empty(), 5: empty(), 6: empty(), 7: empty(),
+  2: {
+    materials: [
+      { label: 'Slide bài giảng Buổi 2 – Quy trình thiết kế kỹ thuật & Sổ tay kỹ thuật', url: 'https://canva.link/sqekf0xelhtufuf', kind: 'slide' },
+    ],
+    homework: [
+      { title: 'Bài tập về nhà Buổi 2', items: ['BTC sẽ cập nhật nội dung và đường dẫn nộp bài sau.'] },
+    ],
+  },
+  3: empty(), 4: empty(), 5: empty(), 6: empty(), 7: empty(),
 };
