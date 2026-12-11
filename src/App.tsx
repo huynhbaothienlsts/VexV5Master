@@ -118,14 +118,15 @@ function Stability({ award }: {
 function Edp({ award }: {
     award: Ctx['award'];
 }) {
-    const steps = [['ASK', 'Xác định vấn đề, tiêu chí và giới hạn.'], ['IMAGINE', 'Đề xuất nhiều giải pháp khả thi.'], ['PLAN', 'Chọn phương án, phác thảo và lập phép đo.'], ['CREATE', 'Chế tạo nguyên mẫu có thể kiểm tra.'], ['TEST', 'Thu dữ liệu trong điều kiện rõ ràng.'], ['IMPROVE', 'Dùng bằng chứng để điều chỉnh rồi lặp lại.']] as const;
+    const steps = [['ASK', 'Xác định vấn đề, tiêu chí và giới hạn.'], ['RESEARCH', 'Tìm hiểu luật, dữ liệu, giải pháp hiện có và nhu cầu người dùng.'], ['IMAGINE', 'Đề xuất nhiều giải pháp khả thi.'], ['PLAN', 'Chọn phương án, phác thảo và lập phép đo.'], ['CREATE', 'Chế tạo nguyên mẫu có thể kiểm tra.'], ['TEST', 'Thu dữ liệu trong điều kiện rõ ràng.'], ['IMPROVE', 'Dùng bằng chứng để điều chỉnh rồi lặp lại.']] as const;
     const rounds = [
-        { prompt: 'Robot cần chuyển vật nhanh nhưng thường bị lật khi vào cua. Nhóm nên làm gì trước tiên?', answer: 0, choices: [0, 3, 4], feedback: 'Bắt đầu bằng ASK để làm rõ tiêu chí tốc độ, độ ổn định và các giới hạn.' },
-        { prompt: 'Nhóm đã xác định robot phải hoàn thành trong 25 giây và không được lật. Bước tiếp theo?', answer: 1, choices: [1, 3, 5], feedback: 'IMAGINE giúp tạo nhiều phương án trước khi vội chọn một thiết kế.' },
-        { prompt: 'Ba ý tưởng đã có. Nhóm cần chọn, vẽ kích thước và quy định cách đo độ ổn định.', answer: 2, choices: [0, 2, 4], feedback: 'Đó là PLAN: biến ý tưởng thành kế hoạch có thể chế tạo và kiểm chứng.' },
-        { prompt: 'Bản vẽ và danh sách chi tiết đã sẵn sàng. Hành động phù hợp?', answer: 3, choices: [1, 3, 5], feedback: 'CREATE là lúc chế tạo nguyên mẫu theo kế hoạch.' },
-        { prompt: 'Nguyên mẫu đã chạy được. Nhóm cần chạy 5 lượt và ghi thời gian, số lần lật.', answer: 4, choices: [0, 2, 4], feedback: 'TEST cần dữ liệu lặp lại trong cùng điều kiện.' },
-        { prompt: 'Kết quả: 21 giây nhưng lật 2/5 lượt. Nhóm nên làm gì?', answer: 5, choices: [1, 4, 5], feedback: 'IMPROVE dùng dữ liệu để hạ trọng tâm hoặc mở rộng vùng đỡ rồi thử lại.' },
+        { prompt: 'Robot cần chuyển vật nhanh nhưng thường bị lật khi vào cua. Nhóm nên làm gì trước tiên?', answer: 0, choices: [0, 4, 5], feedback: 'Bắt đầu bằng ASK để làm rõ tiêu chí tốc độ, độ ổn định và các giới hạn.' },
+        { prompt: 'Nhóm đã xác định yêu cầu. Trước khi đề xuất thiết kế, cần đọc luật OVERRIDE, xem giải pháp hiện có và thu thập dữ liệu.', answer: 1, choices: [1, 2, 4], feedback: 'RESEARCH giúp nhóm dựa trên luật, dữ liệu và kiến thức đã có thay vì phỏng đoán.' },
+        { prompt: 'Thông tin nền đã đầy đủ. Nhóm cần tạo nhiều ý tưởng khác nhau trước khi lựa chọn.', answer: 2, choices: [1, 2, 6], feedback: 'IMAGINE khuyến khích nhiều phương án và tránh chọn ngay ý tưởng đầu tiên.' },
+        { prompt: 'Ba ý tưởng đã có. Nhóm cần chọn, vẽ kích thước và quy định cách đo độ ổn định.', answer: 3, choices: [0, 3, 5], feedback: 'Đó là PLAN: biến ý tưởng thành kế hoạch có thể chế tạo và kiểm chứng.' },
+        { prompt: 'Bản vẽ và danh sách chi tiết đã sẵn sàng. Hành động phù hợp?', answer: 4, choices: [2, 4, 6], feedback: 'CREATE là lúc chế tạo nguyên mẫu theo kế hoạch.' },
+        { prompt: 'Nguyên mẫu đã chạy được. Nhóm cần chạy 5 lượt và ghi thời gian, số lần lật.', answer: 5, choices: [0, 3, 5], feedback: 'TEST cần dữ liệu lặp lại trong cùng điều kiện.' },
+        { prompt: 'Kết quả: 21 giây nhưng lật 2/5 lượt. Nhóm nên làm gì?', answer: 6, choices: [2, 5, 6], feedback: 'IMPROVE dùng dữ liệu để hạ trọng tâm hoặc mở rộng vùng đỡ rồi thử lại.' },
     ];
     const [active, setActive] = useState(0);
     const [round, setRound] = useState(0);
