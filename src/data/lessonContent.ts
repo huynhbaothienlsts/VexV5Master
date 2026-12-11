@@ -17,10 +17,17 @@ export const lessonContent: Record<number, ModuleLearning> = {
   2: {
     materials: [
       { label: 'Slide bài giảng Buổi 2 – Quy trình thiết kế kỹ thuật & Sổ tay kỹ thuật', url: 'https://canva.link/sqekf0xelhtufuf', kind: 'slide' },
+      { label: 'Xem lại livestream trên Fanpage VREC', url: 'https://www.facebook.com/vexrc.vn', kind: 'livestream' },
+      { label: 'Website học tập VEX V5 MASTER 2026', url: 'https://huynhbaothienlsts.github.io/VexV5Master/', kind: 'resource' },
     ],
     homework: [
-      { title: 'Bài tập về nhà Buổi 2', items: ['BTC sẽ cập nhật nội dung và đường dẫn nộp bài sau.'] },
+      { title: 'Nhiệm vụ 1: Tiếp tục xây dựng Sổ tay Kỹ thuật', items: ['Ghi chép kiến thức Buổi 2 về quy trình thiết kế kỹ thuật EDP.', 'Lưu lại các ý tưởng, phương án và quá trình tư duy thiết kế của nhóm.'] },
+      { title: 'Nhiệm vụ 2: Vận dụng EDP vào thử thách V5RC OVERRIDE', items: ['ASK: Phân tích đề bài, xác định vấn đề và yêu cầu của thử thách.', 'RESEARCH: Tìm hiểu luật chơi, nghiên cứu chiến thuật và các giải pháp có thể áp dụng.', 'IMAGINE: Đề xuất, phác thảo ý tưởng thiết kế robot và phương án thi đấu.', 'Ghi chép đầy đủ toàn bộ quá trình thực hiện vào Sổ tay Kỹ thuật.'] },
     ],
+    recap: ['Tìm hiểu quy trình Engineering Design Process gồm 7 bước.', 'Vận dụng EDP vào VEX Robotics thông qua 3 giai đoạn.', 'Phân tích thử thách mùa giải V5RC OVERRIDE.', 'Phát triển và phác thảo các ý tưởng thiết kế robot.'],
+    note: 'Buổi 2 mới giới thiệu tổng quan về Engineering Notebook. Tại Buổi 3, giảng viên sẽ hướng dẫn chi tiết cách xây dựng, trình bày và ghi chép Sổ tay Kỹ thuật một cách khoa học, hiệu quả.',
+    honors: ['Nguyễn Minh Phúc', 'Thiên Kim', 'Vân Anh', 'Bảo Khánh', 'Phong Lâm'],
+    nextSession: { title: 'Buổi 3: Xây dựng mô hình Hero Bot & Cơ cấu Cơ khí Cơ bản', description: 'Thực hành xây dựng mô hình Hero Bot, tìm hiểu các cơ cấu cơ khí cơ bản và được hướng dẫn chuyên sâu về Sổ tay Kỹ thuật.' },
   },
   3: empty(), 4: empty(), 5: empty(), 6: empty(), 7: empty(),
 };

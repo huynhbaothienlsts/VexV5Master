@@ -21,7 +21,14 @@ export type ModuleData = {
 };
 export type LearningLink = { label: string; url: string; kind: 'livestream' | 'recording' | 'slide' | 'resource' };
 export type HomeworkTask = { title: string; items: string[]; submissionUrl?: string };
-export type ModuleLearning = { materials: LearningLink[]; homework: HomeworkTask[] };
+export type ModuleLearning = {
+    materials: LearningLink[];
+    homework: HomeworkTask[];
+    recap?: string[];
+    note?: string;
+    honors?: string[];
+    nextSession?: { title: string; description: string };
+};
 export type Progress = {
     name: string;
     team: string;
