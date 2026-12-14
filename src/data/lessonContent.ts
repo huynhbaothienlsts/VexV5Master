@@ -29,5 +29,12 @@ export const lessonContent: Record<number, ModuleLearning> = {
     honors: ['Nguyễn Minh Phúc', 'Thiên Kim', 'Vân Anh', 'Bảo Khánh', 'Phong Lâm'],
     nextSession: { title: 'Buổi 3: Xây dựng mô hình Hero Bot & Cơ cấu Cơ khí Cơ bản', description: 'Thực hành xây dựng mô hình Hero Bot, tìm hiểu các cơ cấu cơ khí cơ bản và được hướng dẫn chuyên sâu về Sổ tay Kỹ thuật.' },
   },
-  3: empty(), 4: empty(), 5: empty(), 6: empty(), 7: empty(),
+  3: {
+    materials: [
+      { label: 'Slide bài giảng Buổi 3 – Engineering Notebook & Cơ khí robot', url: 'https://canva.link/v2fj1eir2o2p7ui', kind: 'slide' },
+      { label: 'Engineering Notebook mẫu – V5RC Override (PDF, 8 trang)', url: './resources/Engineering_Notebook_Override_Example_A4.pdf', downloadUrl: './resources/Engineering_Notebook_Override_Example_A4.pdf', kind: 'pdf' },
+    ],
+    homework: [],
+  },
+  4: empty(), 5: empty(), 6: empty(), 7: empty(),
 };
