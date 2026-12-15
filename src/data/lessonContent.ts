@@ -33,6 +33,13 @@ export const lessonContent: Record<number, ModuleLearning> = {
     materials: [
       { label: 'Slide bài giảng Buổi 3 – Engineering Notebook & Cơ khí robot', url: 'https://canva.link/v2fj1eir2o2p7ui', kind: 'slide' },
       { label: 'Engineering Notebook mẫu – V5RC Override (PDF, 8 trang)', url: './resources/Engineering_Notebook_Override_Example_A4.pdf', downloadUrl: './resources/Engineering_Notebook_Override_Example_A4.pdf', kind: 'pdf' },
+      {
+        label: 'Khám phá 3 Engineering Notebook tiêu biểu mùa giải 2025–2026',
+        url: 'https://dinhthienly-my.sharepoint.com/:f:/g/personal/lead_ict_lsts_edu_vn/IgBiyNd9r4q5TpBJMJFLJD-5AfJOg6IRV3KvoH_efbDLj4A?e=WeyAXC',
+        kind: 'resource',
+        description: 'Notebook của 50922T LSTS MAKO MANIACS, 50922S LSTS VERTEX và 27908V LSTS SINGULARITY.',
+        qrUrl: './resources/session-3-top-notebooks-qr.png',
+      },
     ],
     homework: [],
   },

@@ -19,7 +19,7 @@ export type ModuleData = {
         explain: string;
     }[];
 };
-export type LearningLink = { label: string; url: string; kind: 'livestream' | 'recording' | 'slide' | 'resource' | 'pdf'; downloadUrl?: string };
+export type LearningLink = { label: string; url: string; kind: 'livestream' | 'recording' | 'slide' | 'resource' | 'pdf'; downloadUrl?: string; description?: string; qrUrl?: string };
 export type HomeworkTask = { title: string; items: string[]; submissionUrl?: string };
 export type ModuleLearning = {
     materials: LearningLink[];
