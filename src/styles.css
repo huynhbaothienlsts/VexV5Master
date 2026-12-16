@@ -960,6 +960,114 @@ footer button {
   gap: 8px;
   margin: 20px 0;
 }
+.notebook-reference-library {
+  margin: 24px 0 30px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.notebook-reference-heading > span,
+.notebook-reference-card small {
+  color: var(--cyan);
+  font: 700 11px Rajdhani;
+  letter-spacing: 0.14em;
+}
+.notebook-reference-heading h2 {
+  margin: 6px 0;
+}
+.notebook-reference-heading p,
+.notebook-reference-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.notebook-reference-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.notebook-reference-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel2);
+}
+.notebook-reference-card > img {
+  width: 118px;
+  height: 118px;
+  flex: 0 0 auto;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+}
+.notebook-reference-card h3 {
+  margin: 5px 0 7px;
+}
+.notebook-reference-card p {
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+.notebook-reference-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid var(--cyan);
+  border-radius: 9px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+}
+.notebook-reference-card a:hover {
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+}
+.notebook-reference-card a svg {
+  width: 15px;
+  height: 15px;
+}
+.pdf-badge {
+  display: grid;
+  width: 100px;
+  height: 118px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--red) 18%, var(--panel));
+  color: var(--red);
+  font: 800 26px Rajdhani;
+}
+.notebook-reference-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notebook-reference-card a.download {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .notebook-reference-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .notebook-reference-library {
+    padding: 16px;
+  }
+  .notebook-reference-card {
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .notebook-reference-card > img,
+  .pdf-badge {
+    width: 84px;
+    height: 84px;
+  }
+}
 .notebook-layout {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;

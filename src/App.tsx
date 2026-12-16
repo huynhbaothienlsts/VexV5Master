@@ -1693,6 +1693,66 @@ function Notebook({ notes, setNotes, award }: Ctx) {
           </p>
         </div>
       </div>
+      <section className="notebook-reference-library">
+        <div className="notebook-reference-heading">
+          <span>TÀI LIỆU THAM KHẢO</span>
+          <h2>Học từ những Engineering Notebook thực tế</h2>
+          <p>
+            Xem cách các đội ghi lại quá trình thiết kế, sau đó tham khảo mẫu 8
+            trang để xây dựng Notebook của chính đội mình.
+          </p>
+        </div>
+        <div className="notebook-reference-grid">
+          <article className="notebook-reference-card featured-notebooks">
+            <img
+              src="./resources/session-3-top-notebooks-qr.png"
+              alt="Mã QR mở ba Engineering Notebook tham khảo mùa giải 2025–2026"
+            />
+            <div>
+              <small>MÙA GIẢI 2025–2026</small>
+              <h3>3 Engineering Notebook tiêu biểu</h3>
+              <p>
+                Tham khảo Notebook của 50922T LSTS MAKO MANIACS, 50922S LSTS
+                VERTEX và 27908V LSTS SINGULARITY.
+              </p>
+              <a
+                href="https://drive.google.com/drive/folders/1ZSE-JEkYbCspUL4hNDP3JcuVaR-gENe_?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Mở thư mục Notebook <ExternalLink />
+              </a>
+            </div>
+          </article>
+          <article className="notebook-reference-card sample-notebook">
+            <div className="pdf-badge">PDF</div>
+            <div>
+              <small>MÙA GIẢI 2026–2027</small>
+              <h3>Engineering Notebook mẫu – 8 trang</h3>
+              <p>
+                Ví dụ ngắn gọn giúp học sinh tham khảo cấu trúc, cách trình bày
+                và ghi chép quá trình thiết kế cho V5RC Override.
+              </p>
+              <div className="notebook-reference-buttons">
+                <a
+                  href="./resources/Engineering_Notebook_Override_Example_A4.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Xem PDF <ExternalLink />
+                </a>
+                <a
+                  className="download"
+                  href="./resources/Engineering_Notebook_Override_Example_A4.pdf"
+                  download
+                >
+                  <Download /> Tải PDF
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
       <div className="notebook-actions">
         <button
           onClick={() =>
