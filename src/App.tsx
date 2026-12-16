@@ -1752,6 +1752,52 @@ function Notebook({ notes, setNotes, award }: Ctx) {
             </div>
           </article>
         </div>
+        <details className="notebook-team-achievements">
+          <summary>
+            <span>
+              <b>Thành tích của các đội có Notebook tham khảo</b>
+              <small>Engineering Notebook các team LSTS tham gia VEX Worlds 2026</small>
+            </span>
+            <span className="details-hint">Xem thành tích</span>
+          </summary>
+          <div className="notebook-achievement-grid">
+            <article>
+              <span>50922T</span>
+              <h3>LSTS MAKO MANIACS</h3>
+              <p>Tham gia VEX Worlds 2024, 2025, 2026</p>
+              <ul>
+                <li>Excellence Award, Robot Skills Champion, Highest Autonomous Skills và Tournament Champion HS — Giải Miền Nam 2026</li>
+                <li>Design Award HS — Giải Vô địch Quốc gia 2026</li>
+                <li>Design Award HS — Giải Taiwan PAS-VEX Signature 2026</li>
+                <li>Think Award HS — Giải SSIS New Year’s Mayhem Signature 2026</li>
+              </ul>
+            </article>
+            <article>
+              <span>50922S</span>
+              <h3>LSTS VERTEX</h3>
+              <p>Tham gia VEX Worlds 2026</p>
+              <ul>
+                <li>Judges Award HS — Giải Miền Nam 2026</li>
+                <li>Create Award HS — Giải Vô địch Quốc gia 2026</li>
+              </ul>
+            </article>
+            <article>
+              <span>27908V</span>
+              <h3>LSTS SINGULARITY</h3>
+              <p>Tham gia VEX Worlds 2025, 2026</p>
+              <ul>
+                <li>Excellence Award MS — Giải Miền Nam 2026</li>
+                <li>Design Award và Sportsmanship MS — Giải Vô địch Quốc gia 2026</li>
+                <li>Design Award MS — VEX World Championship 2026</li>
+              </ul>
+            </article>
+          </div>
+          <p className="achievement-purpose">
+            Thành tích được giới thiệu để cung cấp bối cảnh về kinh nghiệm của
+            các đội; giá trị quan trọng nhất vẫn là cách các đội ghi lại tư duy,
+            bằng chứng thử nghiệm và quá trình cải tiến trong Notebook.
+          </p>
+        </details>
       </section>
       <div className="notebook-actions">
         <button
